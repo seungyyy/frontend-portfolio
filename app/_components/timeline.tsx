@@ -17,10 +17,6 @@ export function Timeline() {
       },
       { rootMargin: '-35% 0px -60% 0px' }
     );
-    for (const item of TIMELINE) {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    }
     return () => observer.disconnect();
   }, []);
 
