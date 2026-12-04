@@ -9,7 +9,7 @@ export function Projects() {
     <section id="projects" className="space-y-12 scroll-mt-20">
       <SectionHeading
         eyebrow="Selected Projects"
-        title={`${PROJECTS.length}가지 핵심 프로젝트 케이스 스터디`}
+        title={`${PROJECTS.length}가지 핵심 프로젝트`}
         aside="보안상 캡처가 어려운 사내 어드민·아키텍처 과제는 인터랙티브 UI 목업과 구조도로 재구성했습니다."
       />
 

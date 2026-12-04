@@ -78,7 +78,7 @@ export const PROFILE: Profile = {
     team: 'FE1 Team · Frontend Engineer',
     period: '2022.12.01 — 2026.08.21',
     duration: '3년 9개월',
-    thumbnail: '/images/wemade-favicon.png',
+    thumbnail: '/images/wemade-favicon.svg',
   },
   education: {
     school: '명지전문대학교 커뮤니케이션 디자인학과 졸업',
@@ -162,36 +162,8 @@ export const TIMELINE: TimelineItem[] = [
 
 export const PROJECTS: Project[] = [
   {
-    id: 'project-token',
-    number: '01',
-    category: 'Back-office · Tech Lead',
-    title: '토큰 대량 지급 어드민',
-    subtitle: '가상화폐 보상 검증·지급 작업을 자동화한 데이터 기반 보상 검증 서비스',
-    period: '2025.12 — 2026.03',
-    role: 'Tech Lead (2인 팀)',
-    visualType: '인터랙티브 어드민 UI 목업 + 상태 플로우',
-    metrics: [
-      { label: '승인 워크플로우', value: '7단계 상태 검증' },
-      { label: '권한별 액션 제어', value: '3단계 RBAC 분기' },
-      { label: '클라이언트 검증 표준화', value: 'RHF + Zod + Mantine' }
-    ],
-    summary:
-      '2인 팀의 테크 리드로 아키텍처 방향 설정, 권한/승인 플로우 설계, 일정 수립 및 업무 분담을 주도했습니다. 수동 CSV 공유와 이메일 승인에 의존하던 흐름을 "확인하지 않으면 다음 단계로 못 가는" 검증 인터페이스로 전환해 회복 불가능한 토큰 오지급 리스크를 원천 차단했습니다.',
-    background:
-      '가상화폐 보상 지급 케이스가 늘어나면서 담당자가 raw data(CSV)를 수동 공유 → 여러 명이 일일이 검토 → 메일 승인하는 패턴이 굳어 있었습니다. 토큰 도메인 특성상 한 번의 실수가 회복 불가능한 만큼, 사람 손에 의존한 검증을 시스템 검증으로 옮기는 것이 핵심 요구였습니다.',
-    decision:
-      '"수동 흐름을 그대로 디지털화"하는 것이 아니라, 검증을 시각적으로 강제하는 단계를 의도적으로 끼워 넣는 방향으로 설계했습니다. 또한 모달로 진행하는 UI가 많았기 때문에 모달 상태에 따라 유연하게 제어되는 Mantine UI + react-hook-form + Zod 공통 구조를 먼저 구축해 팀원과 역할을 분담했습니다.',
-    details: [
-      '7단계 플로우(이벤트 생성 → 초안 → 데이터 요청 → 업로드 → 승인 요청 → 1차 승인 → 2차 승인) 전체 UI 구현',
-      '3개 권한(생성·업로드 / 승인 / 시스템 관리자)별로 노출 필드와 가능한 액션을 명확히 분기',
-      'CSV 업로드 후 계획 인원·총 지급 금액 vs 실제 데이터 mismatch 시 빨간색 강조 + 다음 단계 진행 차단',
-      '주요 액션은 모달로 분리해 더블 컨펌 강제 및 빌드 산출물 단일 파일 통합 참조 방식의 초기 환경·배포 스크립트 전담'
-    ],
-    stack: ['React', 'Next.js', 'React Query', 'Zustand', 'TypeScript', 'react-hook-form', 'Zod', 'Mantine UI', 'axios']
-  },
-  {
     id: 'project-form',
-    number: '02',
+    number: '01',
     category: 'B2B Onboarding Platform',
     title: 'Developer Console',
     subtitle: 'P2E 게임사 온보딩(출시 전 검토 ~ 최종 반영)을 지원하는 개발사 대상 플랫폼',
@@ -216,6 +188,35 @@ export const PROJECTS: Project[] = [
       '운영 흐름의 명칭·노출 UI를 사용자 관점에서 재정의해 운영 혼선 감소'
     ],
     stack: ['React', 'Next.js', 'React Query', 'Zustand', 'TypeScript', 'react-hook-form', 'FormContext', 'axios']
+  },
+  {
+    id: 'project-sso',
+    number: '02',
+    category: 'Authentication & Monorepo',
+    title: 'Auth Console (SSO)',
+    subtitle: '다수의 백오피스 서비스 단일 인증 및 서비스별 인가(RBAC) 관리를 위한 SSO 인증 시스템',
+    period: '2023.12 — 2024.02',
+    role: 'Frontend Engineer',
+    visualType: 'SSO 인증 시퀀스 시뮬레이터 + 보안 트레이드오프 설계',
+    metrics: [
+      { label: '백오피스 단일 인증 통합', value: '5개 콘솔 SSO 연동' },
+      { label: '신규 서비스 착수 기간', value: '1주일 → 1일 단축' },
+      { label: '인가 및 라우팅 보호', value: 'Middleware + RBAC' }
+    ],
+    summary:
+      '5개 백오피스에 흩어져 있던 중복 인증 로직을 Next.js Middleware 기반 JWT SSO로 통합하고 서비스별 RBAC 권한 체계를 구축했습니다. 단일 프로젝트였던 신규 서비스를 NX Monorepo 구조로 마이그레이션해 공통 컴포넌트와 초기 설정을 공유함으로써 신규 착수 비용을 1주일에서 1일로 줄였습니다.',
+    background:
+      '백오피스 콘솔이 많아지면서 역할 및 가입 절차가 반복되었고, 하나의 콘솔에서 역할 권한 부여 및 접근 제어를 수행하기 위해 NX 모노레포 기반의 단일 인증 체계 구축이 필요했습니다.',
+    decision:
+      '클라이언트는 Next.js Middleware에서 검증하는 흐름으로 통일하고, 콘솔 간 이동 시 토큰을 전달해 대상 콘솔 Middleware가 검증 후 통과시키도록 설계했습니다. 인증 관련 공통 로직은 NX libs/auth로 분리해 모든 콘솔이 동일한 인터페이스로 사용하도록 정리했습니다.',
+    details: [
+      '헤더에 서비스명을 담아 백엔드와 서비스 식별 규칙 협의·적용',
+      '다른 콘솔로 이동 시 단기 토큰 전달 → 대상 Next.js Middleware 검증 → 재로그인 없이 통과',
+      '유효하지 않은 접근은 원래 경로를 보존한 채 로그인 페이지로 리다이렉트하여 재로그인 후 원래 화면으로 복귀'
+    ],
+    tradeoff:
+      '콘솔 간 토큰 전달 방식은 빠르게 도입할 수 있었지만, 전달 구간에서 토큰이 노출될 가능성과 일회성(one-time) 보장이 어렵다는 약점이 있었습니다. 이를 보완하기 위해 ① 토큰을 분 단위의 짧은 만료로 발급하고, ② 미들웨어 검증 직후 전달된 토큰을 즉시 제거했습니다. 더 견고한 후속안으로는 OAuth Authorization Code 유사 일회성 코드 교환 방식을 도출해 다음 보안 점검 사이클 과제로 남겼습니다.',
+    stack: ['React', 'Next.js Middleware', 'JWT SSO', 'RBAC', 'NX Monorepo', 'TypeScript', 'React Query', 'Zustand']
   },
   {
     id: 'project-dx',
@@ -247,33 +248,32 @@ export const PROJECTS: Project[] = [
     stack: ['openapi-generator', 'React Query', 'NX Monorepo', 'Storybook', 'Playwright (E2E)', 'Jenkins CLI']
   },
   {
-    id: 'project-sso',
+    id: 'project-token',
     number: '04',
-    category: 'Authentication & Monorepo',
-    title: 'Auth Console (SSO)',
-    subtitle: '다수의 백오피스 서비스 단일 인증 및 서비스별 인가(RBAC) 관리를 위한 SSO 인증 시스템',
-    period: '2023.12 — 2024.02',
-    role: 'Frontend Engineer',
-    visualType: 'SSO 인증 시퀀스 시뮬레이터 + 보안 트레이드오프 설계',
+    category: 'Back-office · Tech Lead',
+    title: '토큰 대량 지급 어드민',
+    subtitle: '가상화폐 보상 검증·지급 작업을 자동화한 데이터 기반 보상 검증 서비스',
+    period: '2025.12 — 2026.03',
+    role: 'Tech Lead (2인 팀)',
+    visualType: '인터랙티브 어드민 UI 목업 + 상태 플로우',
     metrics: [
-      { label: '백오피스 단일 인증 통합', value: '5개 콘솔 SSO 연동' },
-      { label: '신규 서비스 착수 기간', value: '1주일 → 1일 단축' },
-      { label: '인가 및 라우팅 보호', value: 'Middleware + RBAC' }
+      { label: '승인 워크플로우', value: '7단계 상태 검증' },
+      { label: '권한별 액션 제어', value: '3단계 RBAC 분기' },
+      { label: '클라이언트 검증 표준화', value: 'RHF + Zod + Mantine' }
     ],
     summary:
-      '5개 백오피스에 흩어져 있던 중복 인증 로직을 Next.js Middleware 기반 JWT SSO로 통합하고 서비스별 RBAC 권한 체계를 구축했습니다. 단일 프로젝트였던 신규 서비스를 NX Monorepo 구조로 마이그레이션해 공통 컴포넌트와 초기 설정을 공유함으로써 신규 착수 비용을 1주일에서 1일로 줄였습니다.',
+      '2인 팀의 테크 리드로 아키텍처 방향 설정, 권한/승인 플로우 설계, 일정 수립 및 업무 분담을 주도했습니다. 수동 CSV 공유와 이메일 승인에 의존하던 흐름을 "확인하지 않으면 다음 단계로 못 가는" 검증 인터페이스로 전환해 회복 불가능한 토큰 오지급 리스크를 원천 차단했습니다.',
     background:
-      '백오피스 콘솔이 많아지면서 역할 및 가입 절차가 반복되었고, 하나의 콘솔에서 역할 권한 부여 및 접근 제어를 수행하기 위해 NX 모노레포 기반의 단일 인증 체계 구축이 필요했습니다.',
+      '가상화폐 보상 지급 케이스가 늘어나면서 담당자가 raw data(CSV)를 수동 공유 → 여러 명이 일일이 검토 → 메일 승인하는 패턴이 굳어 있었습니다. 토큰 도메인 특성상 한 번의 실수가 회복 불가능한 만큼, 사람 손에 의존한 검증을 시스템 검증으로 옮기는 것이 핵심 요구였습니다.',
     decision:
-      '클라이언트는 Next.js Middleware에서 검증하는 흐름으로 통일하고, 콘솔 간 이동 시 토큰을 전달해 대상 콘솔 Middleware가 검증 후 통과시키도록 설계했습니다. 인증 관련 공통 로직은 NX libs/auth로 분리해 모든 콘솔이 동일한 인터페이스로 사용하도록 정리했습니다.',
+      '"수동 흐름을 그대로 디지털화"하는 것이 아니라, 검증을 시각적으로 강제하는 단계를 의도적으로 끼워 넣는 방향으로 설계했습니다. 또한 모달로 진행하는 UI가 많았기 때문에 모달 상태에 따라 유연하게 제어되는 Mantine UI + react-hook-form + Zod 공통 구조를 먼저 구축해 팀원과 역할을 분담했습니다.',
     details: [
-      '헤더에 서비스명을 담아 백엔드와 서비스 식별 규칙 협의·적용',
-      '다른 콘솔로 이동 시 단기 토큰 전달 → 대상 Next.js Middleware 검증 → 재로그인 없이 통과',
-      '유효하지 않은 접근은 원래 경로를 보존한 채 로그인 페이지로 리다이렉트하여 재로그인 후 원래 화면으로 복귀'
+      '7단계 플로우(이벤트 생성 → 초안 → 데이터 요청 → 업로드 → 승인 요청 → 1차 승인 → 2차 승인) 전체 UI 구현',
+      '3개 권한(생성·업로드 / 승인 / 시스템 관리자)별로 노출 필드와 가능한 액션을 명확히 분기',
+      'CSV 업로드 후 계획 인원·총 지급 금액 vs 실제 데이터 mismatch 시 빨간색 강조 + 다음 단계 진행 차단',
+      '주요 액션은 모달로 분리해 더블 컨펌 강제 및 빌드 산출물 단일 파일 통합 참조 방식의 초기 환경·배포 스크립트 전담'
     ],
-    tradeoff:
-      '콘솔 간 토큰 전달 방식은 빠르게 도입할 수 있었지만, 전달 구간에서 토큰이 노출될 가능성과 일회성(one-time) 보장이 어렵다는 약점이 있었습니다. 이를 보완하기 위해 ① 토큰을 분 단위의 짧은 만료로 발급하고, ② 미들웨어 검증 직후 전달된 토큰을 즉시 제거했습니다. 더 견고한 후속안으로는 OAuth Authorization Code 유사 일회성 코드 교환 방식을 도출해 다음 보안 점검 사이클 과제로 남겼습니다.',
-    stack: ['React', 'Next.js Middleware', 'JWT SSO', 'RBAC', 'NX Monorepo', 'TypeScript', 'React Query', 'Zustand']
+    stack: ['React', 'Next.js', 'React Query', 'Zustand', 'TypeScript', 'react-hook-form', 'Zod', 'Mantine UI', 'axios']
   },
   {
     id: 'project-playon',
