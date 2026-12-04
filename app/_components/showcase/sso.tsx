@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { AlertTriangle, ArrowRight } from 'lucide-react';
 import { ShowcaseFrame } from './frame';
-import { ChipGroup, SegmentedControl } from './controls';
+import { SegmentedControl } from './controls';
 
 // 사내 인증 구조(URL·파라미터·헤더 등)는 노출하지 않고 흐름만 추상화해서 보여준다.
 const STEPS = [
@@ -13,26 +13,23 @@ const STEPS = [
 ] as const;
 type Step = (typeof STEPS)[number]['id'];
 
-const CONSOLES = ['Console B', 'Console C', 'Console D', 'Console E'] as const;
-type ConsoleName = (typeof CONSOLES)[number];
-
 type Tone = 'neutral' | 'ok' | 'warn';
 
-function getFlow(step: Step, target: ConsoleName): { nodes: { label: string; tone: Tone }[]; note: string } {
+function getFlow(step: Step): { nodes: { label: string; tone: Tone }[]; note: string } {
   switch (step) {
     case 0:
       return {
         nodes: [
           { label: 'Console A (로그인 상태)', tone: 'neutral' },
           { label: '단기 토큰 발급', tone: 'neutral' },
-          { label: `${target} 진입`, tone: 'neutral' }
+          { label: 'Console 진입', tone: 'neutral' }
         ],
         note: '콘솔 간 이동 시 분 단위로 만료되는 단기 토큰을 함께 전달합니다.'
       };
     case 1:
       return {
         nodes: [
-          { label: `${target} Middleware`, tone: 'neutral' },
+          { label: 'Console Middleware', tone: 'neutral' },
           { label: '토큰 검증 · 서비스별 RBAC 확인', tone: 'neutral' },
           { label: '재로그인 없이 통과', tone: 'ok' }
         ],
@@ -41,7 +38,7 @@ function getFlow(step: Step, target: ConsoleName): { nodes: { label: string; ton
     case 2:
       return {
         nodes: [
-          { label: `${target} Middleware`, tone: 'neutral' },
+          { label: 'Console Middleware', tone: 'neutral' },
           { label: '로그인 페이지 (원래 경로 보존)', tone: 'warn' },
           { label: '로그인 후 원래 화면 복귀', tone: 'ok' }
         ],
@@ -58,8 +55,7 @@ const TONE_CLASS: Record<Tone, string> = {
 
 export function SsoShowcase() {
   const [step, setStep] = useState<Step>(1);
-  const [target, setTarget] = useState<ConsoleName>('Console B');
-  const flow = getFlow(step, target);
+  const flow = getFlow(step);
 
   return (
     <ShowcaseFrame
@@ -68,7 +64,6 @@ export function SsoShowcase() {
       controls={
         <>
           <SegmentedControl label="인증 단계" items={STEPS} value={step} onChange={setStep} />
-          <ChipGroup label="대상 콘솔" prefix="대상:" items={CONSOLES} value={target} onChange={setTarget} className="font-mono" />
         </>
       }
     >
