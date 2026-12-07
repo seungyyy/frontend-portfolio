@@ -34,7 +34,7 @@ const PIPELINE = [
   {
     eyebrow: 'CI/CD AUTOMATION',
     title: 'Jenkins 브랜치 선택형 배포 잡',
-    desc: '터미널 CLI 명령으로 각각 배포하던 절차를 Jenkins job + CLI 체인으로 통합. 프로젝트와 브랜치만 선택하면 전 콘솔 동일 패턴으로 배포.'
+    desc: '콘솔마다 다른 배포 CLI 명령을 콘솔별 Jenkins 잡에 미리 설정. 특정 브랜치에서만 실행되도록 설정.'
   },
   {
     eyebrow: 'DESIGN SYSTEM DOCS',
@@ -89,7 +89,7 @@ export function DxArchitectureShowcase() {
       )}
 
       {view === 'cicd' && (
-        <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs break-keep">
           {PIPELINE.map((card) => (
             <div key={card.eyebrow} className="p-3.5 rounded-lg border bg-card border-card-line">
               <div className="font-mono text-[10px] opacity-60">{card.eyebrow}</div>

@@ -142,7 +142,7 @@ export const TIMELINE: TimelineItem[] = [
     period: '2024.08 — 2025.02',
     title: '개발 표준화 및 품질 안정화',
     role: 'Architecture & DX',
-    summary: 'OpenAPI 코드젠, React Query 공통 래퍼, Storybook, E2E·Jenkins 자동화'
+    summary: 'OpenAPI 코드젠, React Query 공통 래퍼, Storybook, E2E·Jenkins 배포 잡'
   },
   {
     id: 'project-token',
@@ -223,7 +223,7 @@ export const PROJECTS: Project[] = [
     number: '03',
     category: 'Frontend Architecture & DX',
     title: '개발 표준화 및 품질 안정화',
-    subtitle: '개발 생산성과 품질 안정성을 높이기 위한 반복 연동 구조 공통화 및 검증·배포 자동화',
+    subtitle: '개발 생산성과 품질 안정성을 높이기 위한 반복 연동 구조 공통화, 검증 자동화 및 배포 절차 정리',
     period: '2024.08 — 2025.02',
     role: 'Frontend Engineer',
     visualType: '데이터 패칭 파이프라인 도식 + 공통 래퍼 코드 비교',
@@ -233,7 +233,7 @@ export const PROJECTS: Project[] = [
       { label: '검증 및 배포 파이프라인', value: 'Playwright & Jenkins' }
     ],
     summary:
-      '여러 백오피스 콘솔의 반복 연동 구조를 공통화하고 검증 자동화를 구축해 팀 전체의 개발 생산성(DX)을 끌어올렸습니다. Swagger 기반 타입·호출 함수 자동 생성과 React Query 래퍼로 서버 스펙 불일치와 보일러플레이트를 제거하고, Storybook과 E2E·Jenkins 자동 배포를 정착시켰습니다.',
+      '여러 백오피스 콘솔의 반복 연동 구조를 공통화하고 검증 자동화를 구축해 팀 전체의 개발 생산성(DX)을 끌어올렸습니다. Swagger 기반 타입·호출 함수 자동 생성과 React Query 래퍼로 서버 스펙 불일치와 보일러플레이트를 제거하고, Storybook과 E2E 검증, 필요할 때만 실행하는 Jenkins 배포 잡을 정착시켰습니다.',
     background:
       '각 프로젝트 API 연동을 여러 엔드포인트에서 진행하며 호출 함수와 응답 타입을 수동 선언하는 반복 비용이 컸고, 콘솔이 늘어남에 따라 테스트 환경 배포가 콘솔별로 파편화되어 있었습니다.',
     decision:
@@ -242,7 +242,8 @@ export const PROJECTS: Project[] = [
       'openapi-generator 도입으로 수동 타입 선언을 제거하고 서버 스펙 변경이 재생성 한 번으로 반영되도록 구성',
       '생성된 API 함수의 URL + 파라미터 조합을 캐시 엔트리 기준으로 삼아 queryKey 하드코딩·누락 원천 차단',
       'useQuery 래퍼(403/500 공통 에러 처리 일원화) 및 useMutation 래퍼(CRUD 기본 토스트 + 커스텀 override) 설계',
-      'CSR(axios interceptor)과 SSR(Next.js Middleware) 토큰 갱신 이중 구조 구현 및 Jenkins CLI 브랜치 선택형 배포 자동화',
+      'CSR(axios interceptor)과 SSR(Next.js Middleware) 토큰 갱신 이중 구조 구현',
+      '콘솔마다 다른 배포 CLI 명령을 콘솔별 Jenkins 잡에 미리 설정해, 특정 브랜치에서만 실행되도록 설정',
       'NX libs/ 공통 컴포넌트 명세를 Storybook으로 통합하여 디자인 산출물이 없는 환경에서 기획자의 화면 정의 근거 자료로도 활용'
     ],
     stack: ['openapi-generator', 'React Query', 'NX Monorepo', 'Storybook', 'Playwright (E2E)', 'Jenkins CLI']
@@ -323,6 +324,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: 'Testing & Quality',
     desc: '데이터 정합성 자동 검증 및 CI/CD 자동화',
-    items: ['Playwright (E2E)', 'Jenkins CLI 기반 빌드·배포 자동화']
+    items: ['Playwright (E2E)', 'Jenkins 잡 기반 빌드·배포 구성']
   }
 ];
