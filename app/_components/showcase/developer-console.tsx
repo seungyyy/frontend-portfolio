@@ -20,8 +20,9 @@ const ONBOARDING_STEPS = [
 const stepLabel = (idx: number) => `STEP ${String(idx + 1).padStart(2, '0')}`;
 
 const CURRENT_STEP = 2;
+const LATEST_RESULT = { step: 1, label: '승인' };
 
-// 요청·승인·거절 모두 메시지함과 이메일에서 확인, 메시지함은 회사별 → 게임별로 조회 (최신순)
+// 요청·승인·거절 모두 메시지함과 이메일로 전달, 메시지함은 회사별 → 게임별로 조회 (최신순)
 const NOTICES = [
   { step: 2, label: '심사 요청', tone: 'text-muted' },
   { step: 1, label: '승인', tone: 'text-emerald-600 dark:text-emerald-500' },
@@ -69,12 +70,19 @@ export function DeveloperConsoleShowcase() {
   );
 }
 
-// 개발사 심사 요청 → 어드민 승인/거절 → 승인 시 다음 단계 자동 전환
+// 개발사 심사 요청 → 어드민 승인/거절 → 결과를 메시지함 · 이메일 · 페이지 상단 노티로 알림
 function OnboardingFlow() {
   return (
     <div className="p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch text-xs">
       <div className="sm:col-span-7 min-w-0 p-3.5 rounded-lg border flex flex-col gap-2 bg-card border-card-line">
         <div className="font-mono text-[10px] text-muted">개발사 화면 · Developer Console</div>
+        <div
+          role="status"
+          className="px-2.5 py-2 rounded border text-[11px] border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+        >
+          <strong className="font-mono mr-1.5">{stepLabel(LATEST_RESULT.step)}</strong>
+          심사가 {LATEST_RESULT.label}되었습니다
+        </div>
         <ol className="flex-1 grid auto-rows-fr gap-2">
           {ONBOARDING_STEPS.map((title, idx) => {
             const approved = idx < CURRENT_STEP;
@@ -108,7 +116,7 @@ function OnboardingFlow() {
           <div className="font-mono text-[10px] text-muted mb-2">어드민 콘솔 · 심사 대기</div>
           <strong className="block font-mono text-[11px]">{stepLabel(CURRENT_STEP)}</strong>
           {ONBOARDING_STEPS[CURRENT_STEP]}
-          <p className="mt-1.5 text-[11px] text-muted">승인 시 {stepLabel(CURRENT_STEP + 1)}로 자동 전환</p>
+          <p className="mt-1.5 text-[11px] text-muted">결과는 메시지함 · 이메일 · 페이지 상단 노티로 전달</p>
         </div>
 
         <div className="flex-1 p-3.5 rounded-lg border bg-well border-well-line">
