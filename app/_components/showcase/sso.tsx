@@ -20,7 +20,7 @@ function getFlow(step: Step): { nodes: { label: string; tone: Tone }[]; note: st
     case 0:
       return {
         nodes: [
-          { label: 'Console A (로그인 상태)', tone: 'neutral' },
+          { label: 'Auth Console (로그인)', tone: 'neutral' },
           { label: '단기 토큰 발급', tone: 'neutral' },
           { label: 'Console 진입', tone: 'neutral' }
         ],
@@ -97,8 +97,7 @@ export function SsoShowcase() {
           <p className="text-[11px] leading-relaxed opacity-90">
             콘솔 간 토큰 전달 방식은 빠르게 도입할 수 있었지만 전달 구간에서의 노출 가능성과 일회성 보장이 약점이었습니다.
             이를 보완하기 위해 <strong>① 분 단위 짧은 만료(TTL) 발급</strong> 및{' '}
-            <strong>② 미들웨어 검증 직후 전달된 토큰 즉시 제거</strong>를 적용했으며, 차기 보안 점검 사이클을 위해{' '}
-            <strong>OAuth Authorization Code 유사 일회성 코드 교환 방식</strong>을 후속안으로 도출했습니다.
+            <strong>② 미들웨어 검증 직후 전달된 토큰 즉시 제거</strong>를 적용했습니다.
           </p>
         </div>
       </div>
