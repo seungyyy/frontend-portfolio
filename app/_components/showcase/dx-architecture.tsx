@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ShowcaseFrame } from './frame';
 import { SegmentedControl } from './controls';
-import { CodeCompare } from './developer-console';
+import { CodeCompare } from './code-compare';
 
 const VIEWS = [
   { id: 'diagram', label: '1. 공통 API 레이어 설계 도식' },

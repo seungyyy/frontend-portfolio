@@ -5,7 +5,7 @@ import { Timeline } from './timeline';
 
 export function Experience() {
   return (
-    <section id="experience" className="space-y-6 scroll-mt-20">
+    <section id="experience" className="space-y-6">
       <SectionHeading
         eyebrow="Work Experience"
         title="한 조직에서 초기 구축부터 아키텍처 통합까지 완주한 3년 9개월"
@@ -16,7 +16,7 @@ export function Experience() {
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-current/10">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl border flex items-center justify-center bg-fill border-pill-line">
-              <Image src="/images/wemade-favicon.svg" alt="WEMADE" width={28} height={28} />
+              <Image src={PROFILE.company.thumbnail} alt="WEMADE" width={28} height={28} />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">

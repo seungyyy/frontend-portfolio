@@ -26,14 +26,6 @@ export interface Pillar {
   bullets: string[];
 }
 
-export interface TimelineItem {
-  id: ProjectId;
-  period: string;
-  title: string;
-  role: string;
-  summary: string;
-}
-
 export interface Metric {
   label: string;
   value: string;
@@ -53,7 +45,6 @@ export interface Project {
   background: string;
   decision: string;
   details: string[];
-  tradeoff?: string;
   stack: string[];
 }
 
@@ -122,51 +113,13 @@ export const PILLARS: Pillar[] = [
   }
 ];
 
-export const TIMELINE: TimelineItem[] = [
-  {
-    id: 'project-form',
-    period: '2022.12 — 2026.07',
-    title: 'Developer Console',
-    role: 'Frontend Engineer',
-    summary: 'P2E 게임사 온보딩 플랫폼 구축 및 17개 폼 공통화'
-  },
-  {
-    id: 'project-sso',
-    period: '2023.12 — 2024.02',
-    title: 'Auth Console (SSO)',
-    role: 'Frontend Engineer',
-    summary: '5개 백오피스 단일 인증(JWT/RBAC) 및 NX Monorepo 전환'
-  },
-  {
-    id: 'project-dx',
-    period: '2024.08 — 2025.02',
-    title: '개발 표준화 및 품질 안정화',
-    role: 'Architecture & DX',
-    summary: 'OpenAPI 코드젠, React Query 공통 래퍼, Storybook, E2E·Jenkins 배포 잡'
-  },
-  {
-    id: 'project-token',
-    period: '2025.12 — 2026.03',
-    title: '토큰 대량 지급 어드민',
-    role: 'Tech Lead (2인 팀)',
-    summary: '가상화폐 보상 검증·지급 7단계 승인 플로우 및 CSV 불일치 강조 UX'
-  },
-  {
-    id: 'project-playon',
-    period: '2026.02 — 2026.03',
-    title: 'PlayOn 싱가포르 공식 사이트',
-    role: 'Frontend Engineer',
-    summary: '글로벌 퍼블릭 사이트 신규 구축 및 S3 무중단 다국어(i18n)·7단계 반응형'
-  }
-];
-
 export const PROJECTS: Project[] = [
   {
     id: 'project-form',
     number: '01',
     category: 'B2B Onboarding Platform',
     title: 'Developer Console',
-    subtitle: 'P2E 게임사 온보딩(출시 전 검토 ~ 최종 반영)을 지원하는 개발사 대상 플랫폼',
+    subtitle: 'P2E 게임사 온보딩 플랫폼 구축 및 17개 폼 공통화',
     period: '2022.12 — 2026.07',
     role: 'Frontend Engineer',
     visualType: '온보딩 심사 흐름 + FormContext 구조 비교',
@@ -194,7 +147,7 @@ export const PROJECTS: Project[] = [
     number: '02',
     category: 'Authentication & Monorepo',
     title: 'Auth Console (SSO)',
-    subtitle: '다수의 백오피스 서비스 단일 인증 및 서비스별 인가(RBAC) 관리를 위한 SSO 인증 시스템',
+    subtitle: '5개 백오피스 단일 인증(JWT/RBAC) 및 NX Monorepo 전환',
     period: '2023.12 — 2024.02',
     role: 'Frontend Engineer',
     visualType: 'SSO 인증 시퀀스 시뮬레이터 + 보안 트레이드오프 설계',
@@ -214,8 +167,6 @@ export const PROJECTS: Project[] = [
       '다른 콘솔로 이동 시 단기 토큰 전달 → 대상 Next.js Middleware 검증 → 재로그인 없이 통과',
       '유효하지 않은 접근은 원래 경로를 보존한 채 로그인 페이지로 리다이렉트하여 재로그인 후 원래 화면으로 복귀'
     ],
-    tradeoff:
-      '콘솔 간 토큰 전달 방식은 빠르게 도입할 수 있었지만, 전달 구간에서 토큰이 노출될 가능성과 일회성(one-time) 보장이 어렵다는 약점이 있었습니다. 이를 보완하기 위해 ① 토큰을 분 단위의 짧은 만료로 발급하고, ② 미들웨어 검증 직후 전달된 토큰을 즉시 제거했습니다. 더 견고한 후속안으로는 OAuth Authorization Code 유사 일회성 코드 교환 방식을 도출해 다음 보안 점검 사이클 과제로 남겼습니다.',
     stack: ['React', 'Next.js Middleware', 'JWT SSO', 'RBAC', 'NX Monorepo', 'TypeScript', 'React Query', 'Zustand']
   },
   {
@@ -253,7 +204,7 @@ export const PROJECTS: Project[] = [
     number: '04',
     category: 'Back-office · Tech Lead',
     title: '토큰 대량 지급 어드민',
-    subtitle: '가상화폐 보상 검증·지급 작업을 자동화한 데이터 기반 보상 검증 서비스',
+    subtitle: '가상화폐 보상 검증·지급 7단계 승인 플로우 및 CSV 불일치 강조 UX',
     period: '2025.12 — 2026.03',
     role: 'Tech Lead (2인 팀)',
     visualType: '인터랙티브 어드민 UI 목업 + 상태 플로우',
@@ -282,7 +233,7 @@ export const PROJECTS: Project[] = [
     number: '05',
     category: 'Global Public Website',
     title: 'PlayOn 싱가포르 공식 사이트',
-    subtitle: '무중단 다국어 파이프라인과 7단계 반응형 브레이크포인트를 적용한 싱가포르 법인 공식 웹사이트',
+    subtitle: '글로벌 퍼블릭 사이트 신규 구축 및 S3 무중단 다국어(i18n)·반응형 사이트',
     period: '2026.02 — 2026.03',
     role: 'Frontend Engineer',
     visualType: '퍼블릭 사이트 7단계 반응형 목업 + S3 실시간 다국어 프리뷰',

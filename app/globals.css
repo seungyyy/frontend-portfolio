@@ -32,15 +32,12 @@
   --well: #faf9f5;
   --well-line: #e4e4e7;
   --control-line: rgb(212 212 216 / 0.8);
-  --field: #faf9f5;
-  --field-line: #d4d4d8;
   --metric: #ffffff;
   --panel: #ffffff;
 
   --strong: #18181b;
   --on-strong: #ffffff;
   --chip: #ffffff;
-  --chip-line: #18181b;
 
   /* point color — blue */
   --accent: #2563eb;
@@ -74,15 +71,12 @@
   --well: #09090b;
   --well-line: #27272a;
   --control-line: #27272a;
-  --field: #18181b;
-  --field-line: #3f3f46;
   --metric: #121216;
   --panel: #111115;
 
   --strong: #e4e4e7;
   --on-strong: #09090b;
   --chip: #27272a;
-  --chip-line: #52525b;
 
   --accent: #60a5fa;
   --accent-strong: #3b82f6;
@@ -111,14 +105,11 @@
   --color-well: var(--well);
   --color-well-line: var(--well-line);
   --color-control-line: var(--control-line);
-  --color-field: var(--field);
-  --color-field-line: var(--field-line);
   --color-metric: var(--metric);
   --color-panel: var(--panel);
   --color-strong: var(--strong);
   --color-on-strong: var(--on-strong);
   --color-chip: var(--chip);
-  --color-chip-line: var(--chip-line);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-on-accent: var(--on-accent);

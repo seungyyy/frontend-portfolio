@@ -10,15 +10,8 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    // 화면을 md 이상으로 키우면 자동으로 닫기
-    const mq = matchMedia('(min-width: 768px)');
-    const onResize = () => mq.matches && setOpen(false);
     window.addEventListener('keydown', onKey);
-    mq.addEventListener('change', onResize);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      mq.removeEventListener('change', onResize);
-    };
+    return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
   return (

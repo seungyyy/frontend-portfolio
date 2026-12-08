@@ -3,7 +3,7 @@ import { SectionHeading, Surface } from './surface';
 
 export function About() {
   return (
-    <section id="about" className="space-y-6 scroll-mt-20">
+    <section id="about" className="space-y-6">
       <SectionHeading
         eyebrow="About Me"
         title="일하는 방식과 3가지 엔지니어링 기준"

@@ -5,7 +5,7 @@ import { SectionHeading, Surface } from './surface';
 
 export function Skills() {
   return (
-    <section id="skills" className="space-y-6 scroll-mt-20 pt-4">
+    <section id="skills" className="space-y-6 pt-4">
       <SectionHeading
         eyebrow="Skills & Education"
         title="기술 스택 및 학력"
@@ -43,7 +43,6 @@ export function Footer() {
         <div className="font-bold text-sm text-ink">
           {PROFILE.name} ({PROFILE.engName}) · {PROFILE.role}
         </div>
-        <p className="mt-0.5">반복되는 일은 구조로 없애고, 사용자의 실수는 화면으로 막습니다.</p>
       </div>
       <div className="flex items-center gap-3 font-mono">
         <CopyEmailButton email={PROFILE.email} variant="link" />
