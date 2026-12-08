@@ -6,46 +6,42 @@ import { ShowcaseFrame } from './frame';
 import { SegmentedControl } from './controls';
 
 // 사내 인증 구조(URL·파라미터·헤더 등)는 노출하지 않고 흐름만 추상화해서 보여준다.
-const STEPS = [
-  { id: 0, label: '1. 콘솔 간 이동' },
-  { id: 1, label: '2. Middleware 검증' },
-  { id: 2, label: '3. 미인증 접근 처리' }
-] as const;
-type Step = (typeof STEPS)[number]['id'];
-
 type Tone = 'neutral' | 'ok' | 'warn';
 
-function getFlow(step: Step): { nodes: { label: string; tone: Tone }[]; note: string } {
-  switch (step) {
-    case 0:
-      return {
-        nodes: [
-          { label: 'Auth Console (로그인)', tone: 'neutral' },
-          { label: '단기 토큰 발급', tone: 'neutral' },
-          { label: 'Console 진입', tone: 'neutral' }
-        ],
-        note: '콘솔 간 이동 시 분 단위로 만료되는 단기 토큰을 함께 전달합니다.'
-      };
-    case 1:
-      return {
-        nodes: [
-          { label: 'Console Middleware', tone: 'neutral' },
-          { label: '토큰 검증 · 서비스별 RBAC 확인', tone: 'neutral' },
-          { label: '재로그인 없이 통과', tone: 'ok' }
-        ],
-        note: '대상 콘솔의 Next.js Middleware가 토큰과 서비스별 권한을 확인하고, 검증 직후 전달된 토큰을 즉시 제거합니다.'
-      };
-    case 2:
-      return {
-        nodes: [
-          { label: 'Console Middleware', tone: 'neutral' },
-          { label: '로그인 페이지 (원래 경로 보존)', tone: 'warn' },
-          { label: '로그인 후 원래 화면 복귀', tone: 'ok' }
-        ],
-        note: '유효하지 않은 접근은 원래 경로를 보존한 채 로그인으로 보내고, 재로그인 후 원래 보던 화면으로 돌려보냅니다.'
-      };
+// id는 배열 위치와 같다 (FLOWS[step])
+const FLOWS = [
+  {
+    id: 0,
+    label: '1. 콘솔 간 이동',
+    nodes: [
+      { label: 'Auth Console (로그인)', tone: 'neutral' },
+      { label: '단기 토큰 발급', tone: 'neutral' },
+      { label: 'Console 진입', tone: 'neutral' }
+    ],
+    note: '콘솔 간 이동 시 분 단위로 만료되는 단기 토큰을 함께 전달합니다.'
+  },
+  {
+    id: 1,
+    label: '2. Middleware 검증',
+    nodes: [
+      { label: 'Console Middleware', tone: 'neutral' },
+      { label: '토큰 검증 · 서비스별 RBAC 확인', tone: 'neutral' },
+      { label: '재로그인 없이 통과', tone: 'ok' }
+    ],
+    note: '대상 콘솔의 Next.js Middleware가 토큰과 서비스별 권한을 확인하고, 검증 직후 전달된 토큰을 즉시 제거합니다.'
+  },
+  {
+    id: 2,
+    label: '3. 미인증 접근 처리',
+    nodes: [
+      { label: 'Console Middleware', tone: 'neutral' },
+      { label: '로그인 페이지 (원래 경로 보존)', tone: 'warn' },
+      { label: '로그인 후 원래 화면 복귀', tone: 'ok' }
+    ],
+    note: '유효하지 않은 접근은 원래 경로를 보존한 채 로그인으로 보내고, 재로그인 후 원래 보던 화면으로 돌려보냅니다.'
   }
-}
+] as const satisfies readonly { id: number; label: string; nodes: readonly { label: string; tone: Tone }[]; note: string }[];
+type Step = (typeof FLOWS)[number]['id'];
 
 const TONE_CLASS: Record<Tone, string> = {
   neutral: 'bg-card border-card-line',
@@ -55,17 +51,13 @@ const TONE_CLASS: Record<Tone, string> = {
 
 export function SsoShowcase() {
   const [step, setStep] = useState<Step>(1);
-  const flow = getFlow(step);
+  const flow = FLOWS[step];
 
   return (
     <ShowcaseFrame
       title="Auth Console (SSO) · 5개 백오피스 단일 인증 & NX libs/auth 아키텍처"
       badge="신규 셋업 7일 → 1일"
-      controls={
-        <>
-          <SegmentedControl label="인증 단계" items={STEPS} value={step} onChange={setStep} />
-        </>
-      }
+      controls={<SegmentedControl label="인증 단계" items={FLOWS} value={step} onChange={setStep} />}
     >
       <div className="p-4 sm:p-5 space-y-3.5">
         {/* Auth Flow */}

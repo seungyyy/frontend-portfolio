@@ -1,28 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { TIMELINE, type ProjectId } from '@/consts/data';
+import { PROJECTS, type ProjectId } from '@/consts/data';
 
 export function Timeline() {
   const [activeId, setActiveId] = useState<ProjectId | null>(null);
 
-  // 스크롤 위치에 맞춰 현재 보고 있는 케이스 스터디를 표시
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActiveId(entry.target.id as ProjectId);
-        }
-      },
-      { rootMargin: '-35% 0px -60% 0px' }
-    );
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-      {TIMELINE.map((item, idx) => {
+      {PROJECTS.map((item, idx) => {
         const isSelected = activeId === item.id;
         return (
           <a
@@ -42,7 +29,7 @@ export function Timeline() {
                 <span>{item.period.split(' — ')[0]}</span>
               </div>
               <div className="font-bold text-xs leading-snug">{item.title}</div>
-              <p className="text-[11px] leading-normal text-muted">{item.summary}</p>
+              <p className="text-[11px] leading-normal text-muted">{item.subtitle}</p>
             </div>
             <div className="pt-3 mt-2 border-t border-current/10 flex items-center justify-between font-mono text-[10px] opacity-75">
               <span>{item.role}</span>

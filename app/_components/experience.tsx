@@ -16,7 +16,7 @@ export function Experience() {
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-current/10">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl border flex items-center justify-center bg-fill border-pill-line">
-              <Image src="/images/wemade-favicon.svg" alt="WEMADE" width={28} height={28} />
+              <Image src={PROFILE.company.thumbnail} alt="WEMADE" width={28} height={28} />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
