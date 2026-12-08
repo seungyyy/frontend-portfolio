@@ -5,7 +5,7 @@ import { Timeline } from './timeline';
 
 export function Experience() {
   return (
-    <section id="experience" className="space-y-6 scroll-mt-20">
+    <section id="experience" className="space-y-6">
       <SectionHeading
         eyebrow="Work Experience"
         title="한 조직에서 초기 구축부터 아키텍처 통합까지 완주한 3년 9개월"

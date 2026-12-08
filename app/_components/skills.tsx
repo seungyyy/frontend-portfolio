@@ -5,7 +5,7 @@ import { SectionHeading, Surface } from './surface';
 
 export function Skills() {
   return (
-    <section id="skills" className="space-y-6 scroll-mt-20 pt-4">
+    <section id="skills" className="space-y-6 pt-4">
       <SectionHeading
         eyebrow="Skills & Education"
         title="기술 스택 및 학력"

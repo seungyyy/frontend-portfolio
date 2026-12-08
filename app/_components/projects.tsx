@@ -6,7 +6,7 @@ import { ProjectShowcase } from './showcase';
 
 export function Projects() {
   return (
-    <section id="projects" className="space-y-12 scroll-mt-20">
+    <section id="projects" className="space-y-12">
       <SectionHeading
         eyebrow="Selected Projects"
         title={`${PROJECTS.length}가지 핵심 프로젝트`}
@@ -24,7 +24,7 @@ export function Projects() {
 
 function ProjectArticle({ project }: { project: Project }) {
   return (
-    <article id={project.id} className="scroll-mt-20 pb-16 border-b last:border-b-0 border-hairline">
+    <article id={project.id} className="pb-16 border-b last:border-b-0 border-hairline">
       <div className="space-y-3 mb-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
